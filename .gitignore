@@ -159,10 +159,9 @@ web-build/
 *.mobileprovision
 
 # Editors and OS
-# Only the shared VS Code files are committed
+# Only the recommended extensions list is committed; settings stay personal
 .vscode/*
 !.vscode/extensions.json
-!.vscode/settings.json
 .idea/
 *.swp
 *.swo

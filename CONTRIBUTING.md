@@ -14,9 +14,10 @@ This guide covers running the application locally, checking your changes, and su
 The repository ships shared editor settings so everyone formats code the same way:
 
 - `.editorconfig`: indentation, line endings and final newline, read by most editors (VS Code needs the EditorConfig extension).
-- `.vscode/extensions.json`: VS Code offers to install the recommended extensions when you open the project (or search `@recommended` in the Extensions panel).
-- `.vscode/settings.json`: formats with Prettier on save.
+- `.vscode/extensions.json`: the recommended VS Code extensions (Prettier, oxc, EditorConfig, Prisma, Expo, Vitest…). VS Code may offer to install them when you open the project; otherwise, open the Extensions panel and search `@recommended`, then install the ones listed under **Workspace Recommendations**.
 - `.gitattributes`: Git stores every text file with LF line endings, even on Windows.
+
+Editor settings stay personal (`.vscode/settings.json` is not committed). Enabling **format on save** with Prettier as the default formatter is recommended: in VS Code, open the settings and turn on `Editor: Format On Save`, then set `Editor: Default Formatter` to Prettier.
 
 ## Dependencies and lockfiles
 
