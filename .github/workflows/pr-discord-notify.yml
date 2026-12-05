@@ -1,0 +1,41 @@
+name: PR Discord notification
+
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review, closed]
+
+permissions:
+  contents: read
+  pull-requests: write # to save the Discord message ID in a PR comment
+
+# Runs for the same PR wait for each other, so "opened" always finishes
+# before a quick "closed" tries to edit the message.
+concurrency:
+  group: discord-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    # Draft PRs are announced when they are marked "ready for review"
+    if: github.event.action == 'closed' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: .github/scripts
+
+      - name: Notify Discord
+        # PR data goes through env variables, never ${{ }} inside run:,
+        # to prevent script injection through a crafted PR title or branch name.
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          GH_TOKEN: ${{ github.token }}
+          STATUS: ${{ github.event.action != 'closed' && 'opened' || (github.event.pull_request.merged && 'merged' || 'closed') }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_HEAD: ${{ github.event.pull_request.head.ref }}
+          PR_BASE: ${{ github.event.pull_request.base.ref }}
+        run: bash .github/scripts/discord-pr-notify.sh "$STATUS"
