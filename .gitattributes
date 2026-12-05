@@ -1,0 +1,24 @@
+# Store text files with LF line endings in the repository, whatever the OS.
+* text=auto eol=lf
+
+# Windows scripts need CRLF to run
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary files: never touch them
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.jar binary
+*.apk binary
+
+# Lockfiles: collapse them in GitHub diffs
+package-lock.json linguist-generated=true -diff
