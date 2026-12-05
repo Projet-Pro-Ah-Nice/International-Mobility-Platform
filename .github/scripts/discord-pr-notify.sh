@@ -7,8 +7,7 @@
 #   GH_TOKEN, GITHUB_REPOSITORY             (provided by GitHub Actions)
 #   PR_NUMBER, PR_TITLE, PR_URL, PR_AUTHOR, PR_HEAD, PR_BASE
 # Optional:
-#   DISCORD_WEBHOOK_URL                     (the script does nothing if empty)
-#
+#   DISCORD_WEBHOOK_URL                     (the script does nothing if empty)#
 # One Discord message is posted per pull request ("opened"). Its ID is saved
 # in a PR comment, so later runs edit that same message instead of posting
 # new ones.
@@ -36,16 +35,29 @@ case "$STATUS" in
   *)          warn "Unknown status '$STATUS'." ;;
 esac
 
+# GitHub's social preview card for the PR (title, author's picture, stats),
+# the same image Discord shows when a PR link is pasted. Only works for public
+# repositories. The first path segment is a free cache key: changing it on
+# every run makes GitHub and Discord fetch an up-to-date image.
+PREVIEW_IMAGE="https://opengraph.githubassets.com/$(date +%s)/$GITHUB_REPOSITORY/pull/$PR_NUMBER"
+
 # PR data is passed to jq as arguments, never interpolated into JSON by hand,
 # so quotes or special characters in a PR title cannot break the payload.
 PAYLOAD=$(jq -n \
   --arg title "#$PR_NUMBER $PR_TITLE" \
   --arg url "$PR_URL" \
   --arg desc "**$PR_AUTHOR** wants to merge \`$PR_HEAD\` into \`$PR_BASE\`"$'\n\n'"$LINE" \
+  --arg image "$PREVIEW_IMAGE" \
   --argjson color "$COLOR" \
   '{
     allowed_mentions: { parse: [] },
-    embeds: [{ title: ($title | .[0:256]), url: $url, description: $desc, color: $color }]
+    embeds: [{
+      title: ($title | .[0:256]),
+      url: $url,
+      description: $desc,
+      color: $color,
+      image: { url: $image }
+    }]
   }') || warn "Could not build the Discord message."
 
 # Look for the message ID saved by a previous run.
