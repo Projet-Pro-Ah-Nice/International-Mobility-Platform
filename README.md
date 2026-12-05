@@ -4,7 +4,7 @@
 
 ### Prerequisites
 - [Docker](https://www.docker.com/) and Docker Compose
-- Node.js 20+ (only needed if you want to run the app outside Docker)
+- Node.js 22, as pinned in `.nvmrc` (only needed if you want to run the app outside Docker)
 
 ### Run everything with Docker (recommended)
 
