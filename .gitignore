@@ -41,6 +41,9 @@ build/Release
 node_modules/
 jspm_packages/
 
+# Prisma generated client (recreated by `prisma generate`)
+backend/src/generated/
+
 # Snowpack dependency directory (https://snowpack.dev/)
 web_modules/
 
