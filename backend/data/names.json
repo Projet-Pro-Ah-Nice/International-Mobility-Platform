@@ -1,0 +1,22 @@
+{
+  "firstNames": [
+    "Adam", "Alice", "Amine", "Anaïs", "Antoine", "Aya", "Baptiste", "Camille",
+    "Chloé", "Clara", "Clément", "Diane", "Elias", "Élise", "Emma", "Enzo",
+    "Ethan", "Eva", "Gabriel", "Hugo", "Inès", "Jade", "Jules", "Julia",
+    "Juliette", "Kenza", "Léa", "Léna", "Léo", "Liam", "Lina", "Lou",
+    "Louis", "Louise", "Lucas", "Lucie", "Maël", "Manon", "Margaux", "Mathis",
+    "Maxime", "Mehdi", "Mia", "Mila", "Nathan", "Noah", "Noé", "Nora",
+    "Oscar", "Paul", "Raphaël", "Rose", "Sacha", "Salomé", "Samuel", "Sarah",
+    "Sofia", "Théo", "Thomas", "Tom", "Victor", "Yanis", "Yasmine", "Zoé"
+  ],
+  "lastNames": [
+    "André", "Arnaud", "Bailly", "Benali", "Bernard", "Bertrand", "Blanc", "Bonnet",
+    "Boyer", "Brun", "Caron", "Chevalier", "Colin", "David", "Diallo", "Dubois",
+    "Dumont", "Dupont", "Durand", "Fabre", "Faure", "Fontaine", "Fournier", "François",
+    "Garcia", "Garnier", "Gautier", "Gérard", "Girard", "Guerin", "Haddad", "Henry",
+    "Lambert", "Laurent", "Lefebvre", "Legrand", "Leroy", "Lopez", "Martin", "Martinez",
+    "Masson", "Mathieu", "Mercier", "Michel", "Moreau", "Morel", "Muller", "Nguyen",
+    "Nicolas", "Perrin", "Petit", "Renard", "Richard", "Robert", "Robin", "Rousseau",
+    "Roux", "Simon", "Thomas", "Traoré", "Vincent", "Leclerc", "Meyer", "Lemoine"
+  ]
+}
