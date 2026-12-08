@@ -29,6 +29,23 @@ docker compose up -d --build
 
 To follow startup logs, run `docker compose logs -f <service>` depending on the service you want to read logs (backend, db, frontend, mobile). Stop the services with `docker compose down`. Add `-v` only if you also intend to delete the persisted PostgreSQL data.
 
+## Code style: lint and format
+
+The three applications use [oxlint](https://oxc.rs/docs/guide/usage/linter) (linter) and [Prettier](https://prettier.io/) (formatter), configured once at the repository root (see `docs/adr/003-linter-and-formatter.md`):
+
+- `.prettierrc.json` and `.prettierignore`: formatting rules and ignored files, shared by all applications.
+- `.oxlintrc.json`: common lint rules. Each application's `.oxlintrc.json` extends it and adds its own plugins (React and accessibility rules for the frontend, React and Jest for mobile).
+
+Every application provides the same scripts, run from its folder:
+
+```sh
+npm run lint          # report lint errors (oxlint prints nothing when everything is fine)
+npm run format        # rewrite files with Prettier
+npm run format:check  # check formatting without changing files (used by the CI)
+```
+
+Run `npm run format` and `npm run lint` before pushing: the CI runs `lint` and `format:check` on every pull request and blocks the merge if they fail.
+
 ## Branches, commits, and pull requests
 
 - Name branches `type/ticket-number-short-description`, for example `feat/60-user-settings-backend`.
