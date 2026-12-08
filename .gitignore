@@ -159,9 +159,7 @@ web-build/
 *.mobileprovision
 
 # Editors and OS
-# Only the recommended extensions list is committed; settings stay personal
-.vscode/*
-!.vscode/extensions.json
+.vscode/
 .idea/
 *.swp
 *.swo
