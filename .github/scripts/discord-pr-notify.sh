@@ -41,6 +41,18 @@ esac
 # every run makes GitHub and Discord fetch an up-to-date image.
 PREVIEW_IMAGE="https://opengraph.githubassets.com/$(date +%s)/$GITHUB_REPOSITORY/pull/$PR_NUMBER"
 
+# GitHub renders this image on the first request for a given URL, which can be
+# too slow for Discord right after a PR is opened: Discord gives up and shows
+# no image. Requesting it here first (with a few retries) means Discord gets an
+# image that is already rendered. A failure here only means no image.
+for attempt in 1 2 3 4 5; do
+  if curl -fsS -o /dev/null --max-time 20 "$PREVIEW_IMAGE"; then
+    break
+  fi
+  echo "Preview image not ready (attempt $attempt/5), retrying..."
+  sleep 3
+done
+
 # PR data is passed to jq as arguments, never interpolated into JSON by hand,
 # so quotes or special characters in a PR title cannot break the payload.
 PAYLOAD=$(jq -n \
