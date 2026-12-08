@@ -13,7 +13,7 @@ export async function populateDestinations(
 ): Promise<void> {
   const existingCount = await prisma.destination.count();
   if (existingCount > 0) {
-    logger.log(`${existingCount} destinations déjà en base, import ignoré.`);
+    logger.log(`${existingCount} destinations already stored, import ignored.`);
     return;
   }
 
@@ -22,7 +22,7 @@ export async function populateDestinations(
   await prisma.$transaction(
     destinations.map((data) => prisma.destination.create({ data })),
   );
-  logger.log(`${destinations.length}/${items.length} destinations importées.`);
+  logger.log(`${destinations.length}/${items.length} destinations imported.`);
 }
 
 async function readExport(): Promise<RawRecord[]> {
@@ -30,7 +30,7 @@ async function readExport(): Promise<RawRecord[]> {
     items?: unknown;
   };
   if (!Array.isArray(content.items))
-    throw new Error(`${DATA_FILE.pathname} : tableau "items" introuvable`);
+    throw new Error(`${DATA_FILE.pathname} : table "items" not found`);
   return content.items as RawRecord[];
 }
 
@@ -42,13 +42,13 @@ function selectValidDestinations(
   return items.flatMap((item) => {
     const { data, errors } = parseDestination(item);
     const key = JSON.stringify([item.name, item.city]);
-    if (seenKeys.has(key)) errors.push("doublon (même nom et même ville)");
+    if (seenKeys.has(key)) errors.push("duplicate (same name and same city)");
     seenKeys.add(key);
 
     if (data && errors.length === 0) return [data];
     const name =
-      typeof item.name === "string" && item.name ? item.name : "(sans nom)";
-    logger.warn(`Destination ignorée : ${name} : ${errors.join(" ; ")}`);
+      typeof item.name === "string" && item.name ? item.name : "";
+    logger.warn(`Destination ignored : ${name} : ${errors.join(" ; ")}`);
     return [];
   });
 }

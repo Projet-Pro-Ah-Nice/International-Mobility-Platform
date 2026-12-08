@@ -170,7 +170,7 @@ export function generateStudents(
 ): GeneratedStudent[] {
   if (options.destinations.length < WISH_COUNT)
     throw new Error(
-      `Au moins ${WISH_COUNT} destinations sont nécessaires pour générer les vœux (${options.destinations.length} en base).`,
+      `At least ${WISH_COUNT} destinations are required to generate wishes (${options.destinations.length}).`,
     );
 
   const random = new SeededRandom(options.seed);

@@ -19,7 +19,7 @@ const logger = new Logger("PopulateStudents");
 export async function populateStudents(prisma: PrismaService): Promise<void> {
   const existingCount = await prisma.student.count();
   if (existingCount > 0) {
-    logger.log(`${existingCount} étudiants déjà en base, génération ignorée.`);
+    logger.log(`${existingCount} students already stored, generation ignored.`);
     return;
   }
 
@@ -44,7 +44,7 @@ export async function populateStudents(prisma: PrismaService): Promise<void> {
 
   await prisma.$transaction(users.map((data) => prisma.user.create({ data })));
   logger.log(
-    `${users.length} étudiants générés (seed ${seed}, scénario ${scenario}).`,
+    `${users.length} students generated (seed ${seed}, scenario ${scenario}).`,
   );
 }
 
@@ -53,7 +53,7 @@ function readSeed(): number {
   if (!value) return DEFAULT_SEED;
   const seed = Number(value);
   if (!Number.isInteger(seed))
-    throw new Error(`STUDENT_SEED doit être un entier (reçu : "${value}").`);
+    throw new Error(`STUDENT_SEED must be a number (received : "${value}").`);
   return seed;
 }
 
@@ -61,7 +61,7 @@ function readScenario(): ScenarioName {
   const value = process.env.STUDENT_SCENARIO || DEFAULT_SCENARIO;
   if (!Object.hasOwn(SCENARIOS, value))
     throw new Error(
-      `STUDENT_SCENARIO inconnu : "${value}". Valeurs possibles : ${Object.keys(SCENARIOS).join(", ")}.`,
+      `STUDENT_SCENARIO inconnu : "${value}". Possible values : ${Object.keys(SCENARIOS).join(", ")}.`,
     );
   return value as ScenarioName;
 }
@@ -70,7 +70,7 @@ async function readNames(): Promise<Names> {
   const names = JSON.parse(await readFile(NAMES_FILE, "utf-8")) as Names;
   if (!names.firstNames?.length || !names.lastNames?.length)
     throw new Error(
-      `${NAMES_FILE.pathname} : listes "firstNames" et "lastNames" requises.`,
+      `${NAMES_FILE.pathname} : lists "firstNames" and "lastNames" are required.`,
     );
   return names;
 }
