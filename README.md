@@ -1,5 +1,7 @@
 # International-Mobility-Platform
 
+[![CI](https://github.com/Projet-Pro-Ah-Nice/International-Mobility-Platform/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/Projet-Pro-Ah-Nice/International-Mobility-Platform/actions/workflows/ci.yml)
+
 ## Getting Started
 
 ### Prerequisites
