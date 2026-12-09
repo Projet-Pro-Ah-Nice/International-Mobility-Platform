@@ -5,6 +5,7 @@
 ## Getting Started
 
 ### Prerequisites
+
 - [Docker](https://www.docker.com/) and Docker Compose
 - Node.js 22.13+ (only needed if you want to run the app outside Docker)
 - [Expo Go](https://expo.dev/go) on your phone (only needed for the mobile app)
@@ -12,11 +13,13 @@
 ### Run everything with Docker (recommended)
 
 To start the whole application, here's the command :
+
 ```
 docker compose up -d --build
 ```
 
 To stop everything (stop Docker, remove volumes and network), here's the command :
+
 ```
 docker compose down -v
 ```
@@ -28,6 +31,7 @@ The mobile app does not run in Docker. Your phone and your computer must be on t
 Copy `mobile/.env.example` to `mobile/.env` and set `EXPO_PUBLIC_API_URL` with your computer's local IP (not `localhost`), for example `http://192.168.1.42:3000`.
 
 To start the mobile app, here's the command :
+
 ```
 cd mobile
 npm install
@@ -51,6 +55,7 @@ npx eas-cli@latest env:set --environment preview --name EXPO_PUBLIC_API_URL --va
 The same command is used to change it later.
 
 To build the APK, here's the command :
+
 ```
 npx eas-cli@latest build -p android --profile preview
 ```
