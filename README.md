@@ -56,3 +56,16 @@ npx eas-cli@latest build -p android --profile preview
 ```
 
 Once the build is done, download the APK from the link given in the terminal and install it on your phone.
+
+## AI usage
+
+AI tools are allowed in this project. This section lists which tools we use and what for (code, tests, documentation, university descriptions, data research).
+
+| Tool | Used for |
+|---|---|
+| Claude Code | DevOps: CI/CD workflows, Discord notifications, repository conventions and their documentation |
+
+Rules we follow:
+- AI-generated code and content go through the same pull request review, tests and lint as everything else.
+- Every team member can explain any part of the code, including the parts written with AI.
+- Data produced by an AI (descriptions, cost of living, coordinates…) is checked against a real source, and that source is cited. No invented data is presented as real.
