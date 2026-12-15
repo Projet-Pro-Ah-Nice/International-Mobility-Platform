@@ -1,12 +1,21 @@
-import { defineConfig } from 'vitest/config';
+import { fileURLToPath } from "node:url";
+import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-  // Resolves the path aliases declared in tsconfig.json, including the ones
-  // added by `nest g library`. Requires Vite 8, which ships this option.
-  resolve: { tsconfigPaths: true },
+  resolve: {
+    tsconfigPaths: true,
+    alias: [
+      {
+        find: /^.*\/generated\/prisma\/enums\.js$/,
+        replacement: fileURLToPath(
+          new URL("./test/mocks/prisma-enums.ts", import.meta.url),
+        ),
+      },
+    ],
+  },
   test: {
     globals: true,
-    root: './',
-    include: ['**/*.spec.ts'],
+    root: "./",
+    include: ["**/*.spec.ts"],
   },
 });

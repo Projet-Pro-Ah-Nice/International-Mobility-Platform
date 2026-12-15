@@ -38,7 +38,7 @@ bower_components
 build/Release
 
 # Dependency directories
-node_modules/
+*node_modules/
 jspm_packages/
 
 # Prisma generated client (recreated by `prisma generate`)
@@ -151,6 +151,8 @@ vite.config.ts.timestamp-*
 # Turbo Repo
 .turbo
 
+# Prisma client, generated during the Docker build
+backend/src/generated/
 # Expo / React Native
 .expo/
 .expo-shared/
