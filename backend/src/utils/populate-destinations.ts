@@ -46,8 +46,7 @@ function selectValidDestinations(
     seenKeys.add(key);
 
     if (data && errors.length === 0) return [data];
-    const name =
-      typeof item.name === "string" && item.name ? item.name : "";
+    const name = typeof item.name === "string" && item.name ? item.name : "";
     logger.warn(`Destination ignored : ${name} : ${errors.join(" ; ")}`);
     return [];
   });
