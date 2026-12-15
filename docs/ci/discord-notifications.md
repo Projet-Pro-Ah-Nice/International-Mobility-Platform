@@ -5,8 +5,8 @@ Every pull request is announced in the team's Discord channel. The same message 
 | Event | Message status | Color |
 |---|---|---|
 | PR opened, reopened or marked ready for review | 🔵 Waiting for review | Blue |
-| CI passed *(once the CI pipeline calls the script)* | ✅ CI passing, waiting for review | Blue |
-| CI failed *(once the CI pipeline calls the script)* | ❌ CI failing | Red |
+| CI passed | ✅ CI passing, waiting for review | Blue |
+| CI failed | ❌ CI failing | Red |
 | PR merged | 👍 Merged into `<base branch>` | Green |
 | PR closed without merging | ✖️ Closed without merging | Grey |
 
@@ -42,35 +42,9 @@ Never commit the webhook URL: anyone who has it can post in the channel. If it l
 - **Ordering:** runs for the same PR are queued (`concurrency`), so a quick close cannot run before the announcement is posted.
 - **Forks:** pull requests from forks don't receive repository secrets, so they are not announced.
 
-## Reporting CI results (to do with the CI pipeline, #5)
+## Reporting CI results
 
-Add a last job to the CI workflow that depends on all the others and calls the same script with `ci_passing` or `ci_failing`:
-
-```yaml
-  notify-discord:
-    needs: [lint, test, build] # every CI job
-    if: always() && github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: read
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          sparse-checkout: .github/scripts
-      - name: Notify Discord
-        env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          GH_TOKEN: ${{ github.token }}
-          STATUS: ${{ contains(needs.*.result, 'failure') && 'ci_failing' || 'ci_passing' }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          PR_TITLE: ${{ github.event.pull_request.title }}
-          PR_URL: ${{ github.event.pull_request.html_url }}
-          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
-          PR_HEAD: ${{ github.event.pull_request.head.ref }}
-          PR_BASE: ${{ github.event.pull_request.base.ref }}
-        run: bash .github/scripts/discord-pr-notify.sh "$STATUS"
-```
+The **CI result** job of the CI workflow ([`.github/workflows/ci.yml`](../../.github/workflows/ci.yml), see [the CI pipeline documentation](pipeline.md)) calls the same script with `ci_passing` or `ci_failing` at the end of every pull request run, so the message turns red or back to blue after each push.
 
 ## Testing a change to the script
 
